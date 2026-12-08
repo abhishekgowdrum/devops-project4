@@ -80,6 +80,22 @@ stage('Build Docker Image') {
             }
         }
 
+        stage('Terraform validate'){
+            steps{
+                dir('Terraform'){
+                    sh 'terraform validate'
+                }
+            }
+        }
+
+        stage('Terraform plan'){
+            steps{
+                dir('Terraform'){
+                    sh 'terraform plan'
+                }
+            }
+        }
+
         stage('Create EC2') {
             steps {
                 dir('Terraform') {
